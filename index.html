@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yafet Tedros Weldeab</title>
+<meta name="description" content="Yafet Tedros Weldeab, backend and AI engineer in Kampala. Spring Boot microservices, Python AI services, and full-stack web and Android apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A metro route map: lines are skill tracks (Backend, AI, Web & mobile), stations are jobs and projects.
+   Deep green ground, white, lime-white and coral lines, teal third line; white pages below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201c,#e8f0ed);--soft:light-dark(#4d5f5a,#a5b8b2);--rule:light-dark(#d7e2de,#24362f);--card:light-dark(#f3f7f5,#12211d);--green:#00463c;--deep:#00352d;--lime:#e6f5c8;--coral:#ff6f59;--teal:#5fd3c4;--be:light-dark(#d4452f,#ff6f59);--ai:light-dark(#00463c,#e6f5c8);--web:light-dark(#0f8a7c,#5fd3c4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h3{letter-spacing:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:8px max(5vw,16px)}
+nav b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:#d9ebe5;padding:12px 0}
+nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--green);color:#fff}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro p{font-size:17px;color:#d9ebe5;max-width:62ch;margin:16px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid #ffffff59;color:#fff;white-space:nowrap}
+.btn.main{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.btn{transition:background-color .15s ease-out,color .15s ease-out}
+.btn:hover{background:#ffffff14}
+.btn.main:hover{background:#fff}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn:active{transform:scale(.98)}
+.fig{position:relative;min-height:340px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 14px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:var(--green);stroke-width:5px}
+.fig .yr{fill:#9fc4ba;font-size:13px}
+.fig .ln{font-weight:600;font-size:13px}
+.fig .st{cursor:pointer}
+.fig .st text{transition:fill .15s ease-out}
+.fig .st:hover text,.fig .st:focus-visible text{fill:var(--lime)}
+.fig .rail{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.6s ease-out forwards}
+.fig .st>*{opacity:0;animation:pop .45s ease-out forwards;animation-delay:inherit}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.fig .st:hover circle,.fig .st:hover rect,.fig .st:focus-visible circle,.fig .st:focus-visible rect{stroke:var(--coral)}
+.fig .st:focus{outline:none}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:32px;border-top:1px solid #ffffff2e}
+.figs div{padding-top:20px}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif;color:var(--lime);white-space:nowrap;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.figs span{color:#cfe3dc;font-size:14px}
+.sec{padding-block:clamp(40px,4.5vw,64px)}
+.sec+.sec{border-top:1px solid var(--rule)}
+.sec h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.lede{color:var(--soft);max-width:66ch;margin:0 0 32px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--soft);margin-right:12px;white-space:nowrap}
+.tag i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.proj.lead{grid-column:1/-1}
+.proj.lead ul{columns:2;column-gap:40px}
+.proj.lead li{break-inside:avoid}
+.proj h3{font-size:26px}
+.proj .kind{color:var(--soft);margin:8px 0 16px;font-size:15px}
+.proj ul{margin:0 0 16px;padding-left:20px}
+.proj li{margin-bottom:8px}
+.proj .how{margin:0 0 16px;padding:12px 16px;border-left:2px solid var(--rule);font-size:15px;color:var(--soft)}
+.proj .how b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.proj.lead .how{max-width:none}
+.proj .tech{margin-top:auto;font-size:14px;color:var(--soft)}
+.proj .tech b{color:var(--ink);font-weight:600}
+.proj .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 16px;font-weight:500}
+.proj .links a{text-underline-offset:4px}
+.proj.flash{outline:2px solid var(--ink);outline-offset:4px}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 36px;padding:24px 0;border-top:1px solid var(--rule)}
+.job .when{font:600 20px/1.2 "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.job .where{color:var(--soft);font-size:14px}
+.job h3{font-size:22px}
+.job h3 span{color:var(--soft);font-weight:500}
+.job ul{margin:10px 0 0;padding-left:20px}
+.job li{margin-bottom:8px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 40px}
+.skill{padding:16px 0;border-top:1px solid var(--rule)}
+.skill h3{font-size:18px;margin-bottom:8px}
+.skill p{margin:0;color:var(--soft)}
+.skill p+p{margin-top:4px}
+footer{background:var(--green);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+footer h2{font-size:clamp(32px,4.5vw,48px)}
+footer p{color:#d9ebe5;max-width:56ch;margin:16px 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.mail{font:600 clamp(20px,2.4vw,26px)/1.2 "Inter Tight",sans-serif;overflow-wrap:anywhere}
+.small{grid-column:1/-1;font-size:13px;color:#9fc4ba;margin-top:24px;padding-top:16px;border-top:1px solid #ffffff2e}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.intro,footer .wrap{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.proj.lead ul{columns:1}}
+@media(max-width:640px){.projects{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:0 16px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.fig .rail{animation:none;stroke-dashoffset:0}.fig .st>*{animation:none;opacity:1}.fig .train{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>Yafet Tedros</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://github.com/Yafet01">GitHub</a><a href="https://www.linkedin.com/in/yafet-tedros/">LinkedIn</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Yafet Tedros Weldeab<br>Software engineer</h1>
+        <p>I build production systems end to end: backend services and APIs, AI features like document understanding, search and chat assistants, and the web and mobile apps on top. I'm AI/ML Lead at E&amp;M Technology House in Kampala and a core developer of StokMini, a retail app piloting with real shops.</p>
+      </div>
+      <div class="cta">
+        <a class="btn main" href="#contact">Get in touch</a>
+        <a class="btn" href="Yafet_Tedros_Weldeab_Resume.pdf">Download resume</a>
+      </div>
+    </div>
+    <div class="fig" id="map" role="img" aria-label="Route map of my work from 2024 to 2026. The backend, AI and web and mobile lines run through each job and project; select a station to read about it."><svg id="mapsvg"></svg></div>
+    <div class="figs">
+      <div><b>10+</b><span>microservices in an enterprise document platform</span></div>
+      <div><b>17,000</b><span>past loans behind a credit scoring model</span></div>
+      <div><b>80+</b><span>screens redesigned into one interface</span></div>
+      <div><b>2+</b><span>years shipping production software</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band sec" id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <p class="lede">Work for employers, clients and my own team. Each one is a station on the map above.</p>
+    <div class="projects" id="plist"></div>
+  </div>
+</section>
+
+<section class="band sec" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">From machine learning intern to leading AI work on enterprise systems.</p>
+    <div class="jobs" id="jlist"></div>
+  </div>
+</section>
+
+<section class="band sec" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">The tools I use on real projects, grouped by the line they run on.</p>
+    <div class="skills" id="slist"></div>
+    <div class="skills">
+      <div class="skill"><h3>Education</h3><p>BSc Computer Science, ISBAT University, Kampala</p></div>
+      <div class="skill"><h3>Certifications</h3><p>Google Data Analytics Certificate</p><p>Machine Learning with Python</p></div>
+      <div class="skill"><h3>Spoken languages</h3><p>English and Tigrinya, both fluent</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Hiring for backend or AI work?</h2>
+      <p>I'm open to backend, AI and full-stack roles, remote or in Kampala. Email is the fastest way to reach me.</p>
+    </div>
+    <div>
+      <div class="mail">yafettedros1@gmail.com</div>
+      <div class="contact">
+        <a class="btn main" href="mailto:yafettedros1@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/yafet-tedros/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="small">© 2026 Yafet Tedros Weldeab · Kampala, Uganda</div>
+  </div>
+</footer>
+
+<script>
+{
+const LINES = [
+  { id: 'be', name: 'Backend', css: '--be', hero: '#ff6f59' },
+  { id: 'ai', name: 'AI & ML', css: '--ai', hero: '#e6f5c8' },
+  { id: 'web', name: 'Web & mobile', css: '--web', hero: '#5fd3c4' },
+];
+// t = position along the route (0..1); lines = which tracks stop here
+const STATIONS = [
+  { id: 'impiger', label: 'Impiger', t: .02, lines: ['ai'], year: '2024' },
+  { id: 'medicine', label: 'Medicine forecasting', t: .12, lines: ['ai'] },
+  { id: 'gesture', label: 'Gesture to text', t: .22, lines: ['ai'] },
+  { id: 'zikitunes', label: 'ZikiTunes', t: .32, lines: ['be'], year: '2025' },
+  { id: 'edms', label: 'EDMS', t: .43, lines: ['be', 'ai', 'web'], year: '2026' },
+  { id: 'echo', label: 'ECHO chatbot', t: .55, lines: ['ai'] },
+  { id: 'credit', label: 'Credit scoring', t: .66, lines: ['ai'] },
+  { id: 'stokmini', label: 'StokMini', t: .77, lines: ['be', 'web'] },
+  { id: 'african-house', label: 'African House', t: .88, lines: ['be', 'web'] },
+  { id: 'sacco', label: 'SaccoOS', t: .98, lines: ['be'] },
+];
+const PROJECTS = [
+  { id: 'edms', lead: true, name: 'Enterprise Document Management System', kind: 'Multi-tenant document platform · E&M Technology House', lines: ['be', 'ai', 'web'],
+    bullets: ['Top contributor across the backend services, AI features and frontend.',
+      'Built page-by-page OCR in batches, including TIFF scans, so the text inside documents is searchable. Personal data is masked by rules each tenant manages.',
+      'Built maker/checker workflows with delegations, signatures, locked drafts, and time-limited branch access that nobody can approve for themselves.',
+      'Added gateway trust and signed service tokens between services, and used ShedLock so scheduled jobs run once across replicas.',
+      'Redesigned 80+ screens into one design system and set resource limits so the whole stack runs on a 16 GB machine.'],
+    how: 'Spring Boot services for auth, users, documents, workflow, configuration, audit and analytics sit behind an API gateway. They exchange Kafka events, and each owns a PostgreSQL schema versioned with Flyway. Python OCR and AI-extraction services turn scans into text: PaddleOCR and docTR read them, Elasticsearch indexes them, and Presidio with spaCy masks personal data. Files are stored in MinIO. The AI assistant runs actions only after the user confirms them, and falls back to extractive summaries when the LLM is off. Angular frontend, Docker, Helm and a Jenkins pipeline.',
+    tech: 'Java, Spring Boot, Python, FastAPI, Angular, PostgreSQL, Kafka, Elasticsearch, Docker, CI/CD' },
+  { id: 'stokmini', name: 'StokMini', kind: 'POS and inventory app for small shops', lines: ['be', 'web'],
+    bullets: ['Top contributor to a product now piloting with real shops, across the backend, web app and Android build.',
+      'Made the till work offline: PIN unlock, a local read cache, a queue of edits made offline, and a licence check on the device.',
+      'Serialised stock and sale database functions that raced under concurrent tills, and blocked direct calls to functions that skip row-level security.',
+      'Built the credit book, expenses and profit report, voided sales, the shop activity log and the operator console.'],
+    how: 'A Spring Boot modular monolith (identity, inventory, sales, credit, expenses, procurement, reporting, subscriptions, sync) on Supabase. Supabase issues JWTs, Spring verifies them, and row-level security backs that up, across 50 SQL migrations. The web app is React and TypeScript with Vite. It installs as a PWA and is packaged for Android with Capacitor: ML Kit barcode scanning, native HTTP to avoid CORS, and 16 KB-aligned native libraries. Playwright tests the offline start.',
+    tech: 'Spring Boot, React, TypeScript, PostgreSQL, Supabase, Android' },
+  { id: 'sacco', name: 'SaccoOS and ChuSystem', kind: 'Multi-tenant SaaS for cooperatives and churches', lines: ['be'],
+    bullets: ['Lead developer of SaccoOS, built test first.',
+      'Enforced tenant isolation in the database and proved it with tests that fail the build.',
+      'Wrote the product and architecture documents for ChuSystem, a church management system.'],
+    how: 'Spring Boot as an OAuth2 resource server on Supabase Postgres and Auth, with a React frontend. Every table has a tenant ID under forced row-level security. Foreign keys include the tenant ID too, because Postgres skips row-level security in foreign-key checks. A token hook adds the tenant, role and member ID to each token and strips them if a client sent them. Permissions are checked on every request, the direct database API is closed, and changes go to an append-only audit log.',
+    tech: 'Spring Boot, React, PostgreSQL, Supabase' },
+  { id: 'echo', name: 'ECHO', kind: 'AI banking chatbot for Pearl Bank Uganda', lines: ['ai'],
+    bullets: ['Wrote the first AI service: intent, sentiment and tone, knowledge base search (RAG) and banking tool calls.',
+      'Put sensitive tools behind one-time-code verification and audit logged every tool call.',
+      'Later split the pipeline into middleware, and added knowledge base upload, model settings admins change at runtime, and model benchmarks.'],
+    how: 'A Python pipeline classifies each message, then either retrieves an answer from the knowledge base or calls a banking tool, asking for a one-time code first when the request is sensitive. A Node.js orchestrator manages chat sessions. It runs on self-hosted LLMs through Ollama, with Redis.',
+    tech: 'Python, LLMs, RAG, NLP, Node.js, Redis' },
+  { id: 'african-house', name: 'The African House', kind: 'Multi-vendor marketplace (client project)', lines: ['be', 'web'],
+    bullets: ['Moved a live WordPress, WooCommerce and Dokan marketplace onto my own Node.js server and PostgreSQL, keeping the brand.',
+      'Migrated the catalogue through the WordPress and WooCommerce APIs: products, categories, 17 vendor stores, 339 media files, pages and the blog.',
+      'Built vendor onboarding and a vendor studio, order fulfilment, account activation and checkout that re-prices every line on the server.'],
+    how: 'Export scripts page through the WordPress and WooCommerce APIs. Import scripts upsert the results into Postgres, so a re-run updates instead of duplicating, then reset the ID sequences. The schema is relational: vendors, a category tree, products, orders and users. Galleries, attributes and order lines are JSONB, with a GIN index for category filters, and the same code falls back to SQLite in development. Passwords use scrypt and sessions use HMAC-signed tokens. Payment webhooks are checked against a shared secret, and images are compressed in the browser. Set up for Render with Neon Postgres.',
+    tech: 'Node.js, PostgreSQL, SQLite, JavaScript' },
+  { id: 'credit', name: 'EBO-SACCO credit scoring', kind: 'Loan default prediction', lines: ['ai'],
+    bullets: ['Predicts loan default from 17,000 past loans, with debt-to-income and loan-to-value features.',
+      'Explains every score with SHAP, and lets business rules overrule the model.'],
+    how: 'A scikit-learn pipeline with SMOTE applied to the training split only. It compares logistic regression, decision tree, Random Forest and XGBoost on ROC AUC and keeps the best, which was Random Forest. A Flask API validates input, scores the application and returns SHAP explanations. Hard rules on age, debt-to-income and loan-to-value then decide the outcome.',
+    tech: 'Python, scikit-learn, XGBoost, SHAP, Flask' },
+  { id: 'medicine', name: 'Medicine demand forecasting', kind: 'Stock planning for a pharmacy', lines: ['ai'],
+    bullets: ['Forecasts how many packets of each medicine will be needed in the coming months, with a what-if page for any month and season.',
+      'Picks the forecasting method by backtesting seven candidates over ten past cutoffs and 450 forecasts, instead of trusting one lucky test window.',
+      'A simple two-months-back rule beat Random Forest and gradient boosting, and the app shows the comparison openly.'],
+    how: 'Rewrote a Streamlit prototype as a Go API on SQLite, with server-side sessions, roles and bcrypt, and a React and TypeScript front end with hand-drawn SVG charts. Python runs the rolling-origin backtest and exports the winner to JSON. Go runs it, and a parity test checks Go against Python. Ships as one Docker image.',
+    links: [['Live demo', 'https://medicine-demand-forecast.onrender.com'], ['Code', 'https://github.com/Yafet01/drug-prescription-app/tree/rewrite/go-react']],
+    tech: 'Go, React, TypeScript, Python, scikit-learn, SQLite, Docker' },
+  { id: 'gesture', name: 'Gesture to text', kind: 'BSc final project', lines: ['ai'],
+    bullets: ['Hand signs shown to a webcam are typed out as a message, live, in the browser or as a desktop app.',
+      'The sign classifier scores 95.4% on 1,203 held-out samples. A sign types only after winning 12 of the last 15 frames, so flicker never types.',
+      'Anyone can teach it new signs in the browser: record samples from the webcam and the network retrains in the page in about a second.'],
+    how: 'MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small neural network names the sign. While pointing, the fingertip trail goes to a second classifier for motion. The browser version runs the same networks in JavaScript, checked against TensorFlow Lite to within 1e-6. Built on an open-source MediaPipe gesture project, credited in the repo.',
+    links: [['Try it', 'https://gesture-to-text.onrender.com'], ['Code', 'https://github.com/Yafet01/hand-gesture-recognition']],
+    tech: 'Python, JavaScript, MediaPipe, TensorFlow Lite, OpenCV' },
+];
+const JOBS = [
+  { id: 'e-m', when: 'Jan 2026 – now', where: 'Kampala, Uganda', role: 'AI/ML Lead', co: 'E&M Technology House',
+    bullets: ['Lead AI work on the document platform: reading scanned documents, search, classification and personal-data protection.',
+      'Build secure microservices and approval workflows, and deliver the web frontend.',
+      'Developed an AI assistant that takes actions with user confirmation and accepts voice input, and the language pipeline for the ECHO banking chatbot.'] },
+  { id: 'zikitunes', when: 'Nov 2024 – Sep 2025', where: 'Remote', role: 'Backend Developer', co: 'ZikiTunes',
+    bullets: ['Built backend services and REST APIs for a music streaming platform.', 'Improved database query performance and secured user sessions.', 'Integrated third-party services and worked closely with the frontend team.'] },
+  { id: 'impiger', when: 'Feb – Aug 2024', where: 'Kampala, Uganda', role: 'Machine Learning Intern', co: 'Impiger Technologies',
+    bullets: ['Helped build machine learning models for business use and automated data preparation and training.', 'Sped up data retrieval by rewriting SQL queries.'] },
+];
+const SKILLS = [
+  ['Languages', 'Java, Python, TypeScript, JavaScript, SQL'],
+  ['Backend', 'Spring Boot, Node.js, FastAPI, microservices, REST APIs, event-driven systems'],
+  ['AI & ML', 'Large language models, AI agents, NLP, OCR, semantic search, predictive modelling, scikit-learn, PyTorch'],
+  ['Web & mobile', 'React, Angular, Next.js, Tailwind CSS, Android'],
+  ['Data & cloud', 'PostgreSQL, MongoDB, Redis, Elasticsearch, Supabase, AWS, Docker, CI/CD'],
+  ['Security', 'Authentication, role-based access control, data privacy, audit logging'],
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lineOf = (id) => LINES.find((l) => l.id === id);
+const tags = (ids) => ids.map((id) => `<span class="tag"><i style="background:var(${lineOf(id).css})"></i>${esc(lineOf(id).name)}</span>`).join('');
+
+document.getElementById('plist').innerHTML = PROJECTS.map((p) => `
+  <article class="proj${p.lead ? ' lead' : ''}" id="${p.id}">
+    <div>${tags(p.lines)}</div><h3 style="margin-top:12px">${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div>
+    <ul>${p.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="how"><b>How it's built</b>${esc(p.how)}</p>
+    ${p.links ? `<p class="links">${p.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</p>` : ''}<div class="tech"><b>Built with:</b> ${esc(p.tech)}</div>
+  </article>`).join('');
+
+document.getElementById('jlist').innerHTML = JOBS.map((j) => `
+  <div class="job" id="${j.id}"><div><div class="when">${esc(j.when)}</div><div class="where">${esc(j.where)}</div></div>
+  <div><h3>${esc(j.role)} <span>at ${esc(j.co)}</span></h3><ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></div>`).join('');
+
+document.getElementById('slist').innerHTML = SKILLS.map(([k, v]) => `<div class="skill"><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join('');
+
+const s = document.getElementById('mapsvg');
+const box = document.getElementById('map');
+const go = (id) => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ block: 'start' });
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1600);
+};
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight;
+  const vert = W < 760;
+  box.style.minHeight = vert ? '720px' : '340px';
+  // P(t, lane) -> [x, y]; lanes are horizontal rows on wide screens and vertical columns on narrow ones
+  const lanes = vert ? [28, 62, 96] : [H * .30, H * .52, H * .74];
+  const P = (t, li) => vert ? [lanes[li], 110 + t * (H - 150)] : [110 + t * (W - 150), lanes[li]];
+  let out = '';
+  LINES.forEach((l, li) => {
+    const [x1, y1] = vert ? [lanes[li], 90] : [0, lanes[li]], [x2, y2] = vert ? [lanes[li], H - 10] : [W - 10, lanes[li]];
+    out += `<line class="rail" pathLength="1000" style="animation-delay:${li * .15}s" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${l.hero}" stroke-width="7" stroke-linecap="round"/>`;
+    const [lx, ly] = vert ? [lanes[li], 22] : [8, lanes[li] - 14];
+    if (!vert) out += `<text class="ln" x="${lx}" y="${ly}" style="fill:${l.hero}">${esc(l.name)}</text>`;
+  });
+  if (vert) out += LINES.map((l, li) => `<circle cx="8" cy="${16 + li * 22}" r="6" fill="${l.hero}"/><text class="ln" x="20" y="${21 + li * 22}" style="fill:${l.hero}">${esc(l.name)}</text>`).join('');
+  STATIONS.forEach((st, i) => {
+    const idx = st.lines.map((id) => LINES.findIndex((l) => l.id === id));
+    const lo = Math.min(...idx), hi = Math.max(...idx);
+    const [ax, ay] = P(st.t, lo), [bx, by] = P(st.t, hi);
+    let mark;
+    if (lo === hi) mark = `<circle cx="${ax}" cy="${ay}" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/>`;
+    else mark = vert
+      ? `<rect x="${ax - 11}" y="${ay - 11}" width="${bx - ax + 22}" height="22" rx="11" fill="#fff" stroke="#00352d" stroke-width="4"/>`
+      : `<rect x="${ax - 11}" y="${ay - 11}" width="22" height="${by - ay + 22}" rx="11" fill="#fff" stroke="#00352d" stroke-width="4"/>`;
+    // label sits beside its own line: above the top lane, below the bottom lane, middle-lane stops alternate
+    const mids = STATIONS.filter((o) => o.lines.length === 1 && o.lines[0] === 'ai');
+    const side = hi === 2 && lo > 0 ? 'down' : hi === 2 && lo === 0 && st.lines.length === 2 ? 'down' : lo === 0 ? 'up' : (mids.indexOf(st) % 2 ? 'down' : 'up');
+    const ly = lo === 1 && hi === 1 ? (side === 'up' ? ay - 18 : ay + 30) : side === 'up' ? lanes[lo] - 22 : lanes[hi] + 34;
+    const lbl = vert
+      ? `<text x="${lanes[2] + 26}" y="${ay + 5}">${esc(st.label)}</text>`
+      : `<text x="${ax}" y="${ly}" text-anchor="middle">${esc(st.label)}</text>`;
+    const yr = st.year ? (vert ? `<text class="yr" x="${lanes[2] + 26}" y="${ay - 14}">${st.year}</text>` : `<text class="yr" x="${ax}" y="${H - 6}" text-anchor="middle">${st.year}</text>`) : '';
+    out += `<g class="st" style="animation-delay:${(1.2 + i * .18).toFixed(2)}s" tabindex="0" role="link" aria-label="${esc(st.label)}" data-id="${st.id}">${mark}${lbl}${yr}</g>`;
+  });
+  // trains run each line for good, under the stations
+  const trains = LINES.map((l, li) => {
+    const [ax, ay] = vert ? [lanes[li], 90] : [0, lanes[li]], [bx, by] = vert ? [lanes[li], H - 10] : [W - 10, lanes[li]];
+    const dur = [11, 14, 12][li];
+    return [0, 1].map((k) => `<rect class="train" x="${vert ? -5 : -15}" y="${vert ? -15 : -5}" width="${vert ? 10 : 30}" height="${vert ? 30 : 10}" rx="5" fill="#00352d" stroke="${l.hero}" stroke-width="2" opacity="0"><set attributeName="opacity" to="1" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s"/><animateMotion dur="${dur}s" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s" repeatCount="indefinite" path="M${ax},${ay} L${bx},${by}"/></rect>`).join('');
+  }).join('');
+  const firstStop = out.indexOf('<g class="st"');
+  out = out.slice(0, firstStop) + trains + out.slice(firstStop);
+  s.innerHTML = out;
+};
+const mapObserver = new ResizeObserver(draw);
+mapObserver.observe(s);
+const stationAt = (e) => e.target.closest('.st');
+s.addEventListener('click', (e) => { const g = stationAt(e); if (g) go(g.dataset.id); });
+s.addEventListener('keydown', (e) => { const g = stationAt(e); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.id); } });
+}
+</script>
+</body>
+</html>
