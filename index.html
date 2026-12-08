@@ -29,9 +29,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
 h3{letter-spacing:0}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right,0px))}
+.wrap{max-width:1440px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22;padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right,0px))}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:8px}
 nav .home{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;color:#fff;margin-right:auto}
 nav a{text-decoration:none;font-size:15px;color:#d9ebe5;padding:12px 0}
