@@ -27,11 +27,11 @@ h3{letter-spacing:0}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:8px max(5vw,16px)}
-nav b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;margin-right:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:8px}
+nav .home{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:17px;color:#fff;margin-right:auto}
 nav a{text-decoration:none;font-size:15px;color:#d9ebe5;padding:12px 0}
-nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+nav a:hover,nav a:focus-visible,nav a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .hero{background:var(--green);color:#fff}
 .hero h1{font-size:clamp(38px,6vw,64px)}
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
@@ -106,12 +106,12 @@ footer p{color:#d9ebe5;max-width:56ch;margin:16px 0 0}
 .mail{font:600 clamp(20px,2.4vw,26px)/1.2 "Inter Tight",sans-serif;overflow-wrap:anywhere}
 .small{grid-column:1/-1;font-size:13px;color:#9fc4ba;margin-top:24px;padding-top:16px;border-top:1px solid #ffffff2e}
 @media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.intro,footer .wrap{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.proj.lead ul{columns:1}}
-@media(max-width:640px){.projects{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav{position:static}html{scroll-padding-top:16px}nav .wrap{gap:0 16px}nav b{width:100%}}
+@media(max-width:640px){.projects{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}nav{position:static}html{scroll-padding-top:16px}nav .wrap{gap:0 16px}nav .home{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.fig .rail{animation:none;stroke-dashoffset:0}.fig .st>*{animation:none;opacity:1}.fig .train{display:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap"><b>Yafet Tedros</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://github.com/Yafet01">GitHub</a><a href="https://www.linkedin.com/in/yafet-tedros/">LinkedIn</a></div></nav>
+<nav aria-label="Main"><div class="wrap"><a class="home" href="#">Yafet Tedros</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="https://github.com/Yafet01">GitHub</a><a href="https://www.linkedin.com/in/yafet-tedros/">LinkedIn</a></div></nav>
 
 <header class="hero band">
   <div class="wrap">
@@ -348,6 +348,12 @@ const mapObserver = new ResizeObserver(draw);
 mapObserver.observe(s);
 const stationAt = (e) => e.target.closest('.st');
 s.addEventListener('click', (e) => { const g = stationAt(e); if (g) go(g.dataset.id); });
+// mark the menu link of the section on screen
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]:not(.home)')];
+const spy = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) navLinks.forEach((a) => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+['projects', 'experience', 'skills', 'contact'].forEach((id) => spy.observe(document.getElementById(id)));
 s.addEventListener('keydown', (e) => { const g = stationAt(e); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.id); } });
 }
 </script>
