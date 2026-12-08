@@ -2,4 +2,4 @@
 
 My personal site: projects, experience and skills, drawn as a metro route map.
 
-One static `index.html` and my resume. Hosted free on Render as a static site (`render.yaml`).
+One static `index.html` and my resume, served by GitHub Pages from the `main` branch.

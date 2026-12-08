@@ -1,7 +1,0 @@
-# Free static hosting on Render. Dashboard: New > Blueprint, connect this repository.
-services:
-  - type: web
-    name: yafet-tedros
-    runtime: static
-    buildCommand: echo "plain HTML, nothing to build"
-    staticPublishPath: .
