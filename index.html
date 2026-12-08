@@ -78,6 +78,7 @@ nav a:hover,nav a:focus-visible,nav a[aria-current]{color:#fff;text-decoration:u
 .proj.lead ul{columns:2;column-gap:40px}
 .proj.lead li{break-inside:avoid}
 .proj h3{font-size:26px}
+.proj .shot{display:block;width:100%;height:auto;margin:0 0 20px;border:1px solid var(--rule);border-radius:8px}
 .proj .kind{color:var(--soft);margin:8px 0 16px;font-size:15px}
 .proj ul{margin:0 0 16px;padding-left:20px}
 .proj li{margin-bottom:8px}
@@ -208,19 +209,21 @@ const STATIONS = [
 ];
 const PROJECTS = [
   { id: 'medicine', name: 'Medicine demand forecasting', kind: 'Stock planning for a pharmacy', lines: ['ai'],
-    bullets: ['Forecasts how many packets of each medicine will be needed in the coming months, with a what-if page for any month and season.',
-      'Picks the forecasting method by backtesting seven candidates over ten past cutoffs and 450 forecasts, instead of trusting one lucky test window.',
-      'A simple two-months-back rule beat Random Forest and gradient boosting, and the app shows the comparison openly.'],
-    how: 'Rewrote a Streamlit prototype as a Go API on SQLite, with server-side sessions, roles and bcrypt, and a React and TypeScript front end with hand-drawn SVG charts. Python runs the rolling-origin backtest and exports the winner to JSON. Go runs it, and a parity test checks Go against Python. Ships as one Docker image.',
-    links: [['Live demo', 'https://medicine-demand-forecast.onrender.com'], ['Code', 'https://github.com/Yafet01/drug-prescription-app']], note: 'The demo runs on a free server that sleeps when idle, so the first visit can take up to a minute.',
-    tech: 'Go, React, TypeScript, Python, scikit-learn, SQLite, Docker' },
+    bullets: ['Forecasts how many packets of each medicine will be needed and what to order, from the sample records or your own CSV or Excel file.',
+      'Picks a method for each medicine by testing them on past months. Tried on public records from England, the US, Serbia and Sierra Leone.',
+      'On the sample, a simple two-months-back rule beat Random Forest and gradient boosting, and the app shows the comparison openly.'],
+    how: 'Rewrote a Streamlit prototype as a Go API on SQLite, with server-side sessions, roles and bcrypt, and a React and TypeScript front end with hand-drawn SVG charts. For the sample, Python runs the rolling-origin backtest and exports the winner to JSON, Go runs it, and a parity test checks Go against Python. Your own file is forecast entirely in the browser. Ships as one Docker image.',
+    links: [['Live demo', 'https://medicine-demand-forecast.onrender.com'], ['Case study', 'forecasting.html'], ['Code', 'https://github.com/Yafet01/drug-prescription-app']], note: 'The demo runs on a free server that sleeps when idle, so the first visit can take up to a minute.',
+    tech: 'Go, React, TypeScript, Python, scikit-learn, SQLite, Docker',
+    shot: ['img/medicine.jpg', 'The Model page, comparing the error of every forecasting method tried'] },
   { id: 'gesture', name: 'Gesture to text', kind: 'BSc final project', lines: ['ai'],
     bullets: ['Hand signs shown to a webcam are typed out as a message, live, in the browser or as a desktop app.',
       'The sign classifier reads 99.5% of signs right on 10,000 hands from people it never trained on. A sign types only after winning 12 of the last 15 frames, so flicker never types.',
       'Anyone can teach it new signs in the browser: record samples from the webcam and the network retrains in the page in a few seconds.'],
     how: 'MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small neural network names the sign. While pointing, the fingertip trail goes to a second classifier for motion. The browser version runs the same networks in JavaScript, checked against TensorFlow Lite to within 1e-6. Built on an open-source MediaPipe gesture project, credited in the repo.',
     links: [['Try it', 'https://gesture-to-text.onrender.com'], ['Code', 'https://github.com/Yafet01/hand-gesture-recognition']],
-    tech: 'Python, JavaScript, MediaPipe, TensorFlow Lite, OpenCV' },
+    tech: 'Python, JavaScript, MediaPipe, TensorFlow Lite, OpenCV',
+    shot: ['img/gesture.jpg', 'The gesture app, with its camera panel, message box and list of signs'] },
   { id: 'edms', lead: true, name: 'Enterprise Document Management System', kind: 'Multi-tenant document platform · E&M Technology House', lines: ['be', 'ai', 'web'],
     bullets: ['Top contributor across the backend services, AI features and frontend.',
       'Built page-by-page OCR in batches, including TIFF scans, so the text inside documents is searchable. Personal data is masked by rules each tenant manages.',
@@ -235,7 +238,8 @@ const PROJECTS = [
       'Serialised stock and sale database functions that raced under concurrent tills, and blocked direct calls to functions that skip row-level security.',
       'Built the credit book, expenses and profit report, voided sales, the shop activity log and the operator console.'],
     how: 'A Spring Boot modular monolith (identity, inventory, sales, credit, expenses, procurement, reporting, subscriptions, sync) on Supabase. Supabase issues JWTs, Spring verifies them, and row-level security backs that up, across 50 SQL migrations. The web app is React and TypeScript with Vite. It installs as a PWA and is packaged for Android with Capacitor: ML Kit barcode scanning, native HTTP to avoid CORS, and 16 KB-aligned native libraries. Playwright tests the offline start.',
-    tech: 'Spring Boot, React, TypeScript, PostgreSQL, Supabase, Android' },
+    tech: 'Spring Boot, React, TypeScript, PostgreSQL, Supabase, Android',
+    links: [['Website', 'https://www.stokmini.com']], shot: ['img/stokmini.jpg', 'The StokMini sign-in page'] },
   { id: 'sacco', name: 'SaccoOS and ChuSystem', kind: 'Multi-tenant SaaS for cooperatives and churches', lines: ['be'],
     bullets: ['Lead developer of SaccoOS, built test first.',
       'Enforced tenant isolation in the database and proved it with tests that fail the build.',
@@ -253,7 +257,8 @@ const PROJECTS = [
       'Migrated the catalogue through the WordPress and WooCommerce APIs: products, categories, 17 vendor stores, 339 media files, pages and the blog.',
       'Built vendor onboarding and a vendor studio, order fulfilment, account activation and checkout that re-prices every line on the server.'],
     how: 'Export scripts page through the WordPress and WooCommerce APIs. Import scripts upsert the results into Postgres, so a re-run updates instead of duplicating, then reset the ID sequences. The schema is relational: vendors, a category tree, products, orders and users. Galleries, attributes and order lines are JSONB, with a GIN index for category filters, and the same code falls back to SQLite in development. Passwords use scrypt and sessions use HMAC-signed tokens. Payment webhooks are checked against a shared secret, and images are compressed in the browser. Set up for Render with Neon Postgres.',
-    tech: 'Node.js, PostgreSQL, SQLite, JavaScript' },
+    tech: 'Node.js, PostgreSQL, SQLite, JavaScript',
+    shot: ['img/african-house.jpg', 'The African House storefront home page'] },
   { id: 'credit', name: 'EBO-SACCO credit scoring', kind: 'Loan default prediction', lines: ['ai'],
     bullets: ['Predicts loan default from 17,000 past loans, with debt-to-income and loan-to-value features.',
       'Explains every score with SHAP, and lets business rules overrule the model.'],
@@ -285,7 +290,7 @@ const tags = (ids) => ids.map((id) => `<span class="tag"><i style="background:va
 
 document.getElementById('plist').innerHTML = PROJECTS.map((p) => `
   <article class="proj${p.lead ? ' lead' : ''}" id="${p.id}">
-    <div>${tags(p.lines)}</div><h3 style="margin-top:12px">${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div>
+    ${p.shot ? `<img class="shot" src="${esc(p.shot[0])}" alt="${esc(p.shot[1])}" width="1200" height="750" loading="lazy">` : ''}<div>${tags(p.lines)}</div><h3 style="margin-top:12px">${esc(p.name)}</h3><div class="kind">${esc(p.kind)}</div>
     <ul>${p.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul><p class="how"><b>How it's built</b>${esc(p.how)}</p>
     ${p.links ? `<p class="links">${p.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join('')}</p>` : ''}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}<div class="tech"><b>Built with:</b> ${esc(p.tech)}</div>
   </article>`).join('');

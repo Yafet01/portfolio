@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting medicine demand · Yafet Tedros Weldeab</title>
+<meta name="description" content="How I tested a medicine demand forecast on real records from four countries: what worked, what did not, and where its limits are.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201c,#e8f0ed);--soft:light-dark(#4d5f5a,#a5b8b2);--rule:light-dark(#d7e2de,#24362f);--card:light-dark(#f3f7f5,#12211d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header{background:#00463c;color:#fff}
+header div,main{max-width:760px;margin:0 auto;padding:32px 16px}
+header a{font-size:15px;color:#d9ebe5}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px);margin:24px 0 0}
+header p{color:#d9ebe5;margin:16px 0 0}
+h2{font-size:28px;margin:48px 0 12px}
+li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:20px 0}
+th,td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.used{font-weight:600}
+.note{font-size:15px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-weight:500}
+</style>
+</head>
+<body>
+<header><div>
+  <a href="./#medicine">← Back to portfolio</a>
+  <h1>Forecasting medicine demand: what worked and what didn't</h1>
+  <p>A pharmacy has to decide how much of each medicine to order before it knows how much will be asked for. This is how I tested whether my forecasts were worth trusting.</p>
+</div></header>
+<main>
+<h2>The test</h2>
+<p>Hide the latest months, forecast them from what came before, and compare with what really happened. Then do it again from an earlier starting point, many times. One test window can flatter any method.</p>
+<p>It mattered at once. On a single six-month window a random forest looked 16% better than a plain 3-month average. Across ten windows it was no better.</p>
+
+<h2>The sample data: the simple rule won</h2>
+<p>Average miss in packets per medicine per month, over 450 forecasts. A typical month is about 22 packets.</p>
+<div class="scroll"><table>
+  <tr><th>Method</th><th>Miss</th></tr>
+  <tr class="used"><td>Same as two months ago (used)</td><td>6.45</td></tr>
+  <tr><td>Two-month cycle</td><td>6.56</td></tr>
+  <tr><td>Two-month cycle, season-adjusted</td><td>6.63</td></tr>
+  <tr><td>3-month average</td><td>8.13</td></tr>
+  <tr><td>Random forest</td><td>8.17</td></tr>
+  <tr><td>Gradient boosting</td><td>8.55</td></tr>
+  <tr><td>Same as last month</td><td>9.46</td></tr>
+</table></div>
+<p class="note">These are sample records, and the pattern the rule picks up is most likely how they were made. They show the method of testing, not how accurate the app would be in a real pharmacy.</p>
+
+<h2>Real records</h2>
+<p>People can load their own file, so no single rule will do. The app tries several on each medicine and keeps whichever would have done best on past months. Error of the middle medicine, as a share of its demand, forecasting six hidden months, four times over:</p>
+<div class="scroll"><table>
+  <tr><th>Records</th><th>The app</th><th>Last month</th><th>3-month average</th></tr>
+  <tr><td>England, national, 57 medicines</td><td>1.2%</td><td>3.8%</td><td>3.7%</td></tr>
+  <tr><td>Connecticut, controlled prescriptions</td><td>1.7%</td><td>3.8%</td><td>3.9%</td></tr>
+  <tr><td>A pharmacy in Serbia</td><td>18.2%</td><td>24.0%</td><td>29.1%</td></tr>
+  <tr><td>Six English doctors' practices</td><td>21.6%</td><td>25.1%</td><td>22.1%</td></tr>
+</table></div>
+<p class="note">The rules were chosen by comparing results on files like these, so read the table as optimistic.</p>
+<p>For a fair check I kept six more practices unopened until the end. On their regularly used medicines the average miss fell from 27.1% with the earlier version to 25.2%.</p>
+
+<h2>Missing reports</h2>
+<p>Health facility records from Sierra Leone had many months that were never reported. Reading those as zero made the typical single-facility forecast 32% too low. Filling them in brought that to 5% too low.</p>
+<p>Filling gaps caused its own mistake: the app graded itself against the months it had filled in, and reported a 46% error where the real one was 64%. Now only reported months count.</p>
+
+<h2>What didn't work</h2>
+<ul>
+  <li><b>Heavier models.</b> Holt-Winters, Theta, ridge regression, gradient boosting and random forests were none of them clearly better across the files.</li>
+  <li><b>Averaging the two best rules.</b> It helped the Serbian pharmacy by about 2 points, then did nothing on 28 medicines held back for a final check (2.66% against 2.57%).</li>
+  <li><b>Public holidays.</b> Leaving New Year, Easter and Christmas out of the working days made forecasts very slightly worse.</li>
+  <li><b>Stock-out flags.</b> Using them did not improve the Sierra Leone forecasts.</li>
+  <li><b>My newer methods on the sample.</b> They missed by 7.37 packets against 6.45, so the sample kept its simple rule.</li>
+</ul>
+
+<h2>Where it stops</h2>
+<p>One small facility is hard to forecast. In Sierra Leone the typical item was off by about 65% of its demand. Even knowing each medicine's true average level in advance, the English practices would still be missed by about 18%, because much of the month-to-month movement is chance. Doing much better needs more than past totals: stock-outs, outbreaks or patient numbers. No method here sees a sudden change coming, so the app warns when two months in a row land far from the forecast.</p>
+
+<div class="links">
+  <a href="https://medicine-demand-forecast.onrender.com">Live demo</a>
+  <a href="https://github.com/Yafet01/drug-prescription-app">Code and full results</a>
+  <a href="./#medicine">Back to portfolio</a>
+</div>
+<p class="note">Data: <a href="https://opendata.nhsbsa.net/">NHS Business Services Authority</a> (contains public sector information licensed under the Open Government Licence v3.0), <a href="https://data.ct.gov/d/9bmy-iafh">data.ct.gov</a>, a <a href="https://github.com/ashita03/Pharma-Sales-Forecasting">copy of the Pharma sales data set</a>, and <a href="https://datadryad.org/dataset/doi:10.5061/dryad.h9w0vt4tw">Sierra Leone facility records on Dryad</a> (CC0).</p>
+</main>
+</body>
+</html>
