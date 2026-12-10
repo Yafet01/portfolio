@@ -1,0 +1,20 @@
+# Render's free plan stops a service after 15 idle minutes, so a visitor waits up to a minute for a demo.
+# Calling each demo every 10 minutes keeps it running during working hours (07:00-20:00 Kampala time,
+# Monday to Friday). Not around the clock: the free plan gives 750 instance hours a month for all services,
+# and this uses about 290 per demo.
+name: keep demos awake
+on:
+  schedule:
+    - cron: "*/10 4-16 * * 1-5"   # UTC, so 07:00-19:50 in Kampala
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call each demo's health check
+        run: |
+          for url in https://medicine-demand-forecast.onrender.com/api/health https://kits-api.onrender.com/health; do
+            code=$(curl -s -o /dev/null -m 90 --retry 2 -w "%{http_code}" "$url" || true)
+            echo "$url -> $code"
+          done
