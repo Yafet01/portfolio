@@ -2,10 +2,10 @@
 # Calling each demo every 10 minutes keeps it running during working hours (07:00-20:00 Kampala time,
 # Monday to Friday). Not around the clock: the free plan gives 750 instance hours a month for all services,
 # and this uses about 290 per demo.
+# The schedule now runs as a Cloudflare worker (keep-demos-awake, cron */10 4-16 * * 1-5 UTC), because GitHub
+# often skips schedules in quiet repos. This workflow stays as a manual "wake them now" button.
 name: keep demos awake
 on:
-  schedule:
-    - cron: "*/10 4-16 * * 1-5"   # UTC, so 07:00-19:50 in Kampala
   workflow_dispatch:
 jobs:
   ping:
