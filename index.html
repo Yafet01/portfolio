@@ -40,7 +40,7 @@ nav a:hover,nav a:focus-visible,nav a[aria-current]{color:#fff;text-decoration:u
 .hero h1{font-size:clamp(38px,6vw,64px)}
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .intro p{font-size:17px;color:#d9ebe5;max-width:62ch;margin:16px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.cta{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .avail{width:100%;text-align:right;font-size:14px;color:#ffffffcc}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid #ffffff59;color:#fff;white-space:nowrap}
 .btn.main{background:var(--lime);color:var(--green);border-color:var(--lime)}
@@ -71,7 +71,7 @@ nav a:hover,nav a:focus-visible,nav a[aria-current]{color:#fff;text-decoration:u
 .sec+.sec{border-top:1px solid var(--rule)}
 .sec h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
 .lede{color:var(--soft);max-width:66ch;margin:0 0 32px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--soft);margin-right:12px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--soft);margin-right:12px;white-space:nowrap}
 .tag i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .proj{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:24px;scroll-margin-top:80px;display:flex;flex-direction:column}
@@ -125,8 +125,8 @@ footer p{color:#d9ebe5;max-width:56ch;margin:16px 0 0}
   <div class="wrap">
     <div class="intro">
       <div>
-        <h1>Yafet Tedros Weldeab<br>Full-stack engineer</h1>
-        <p>I build production systems end to end: backend services and APIs, AI features like document understanding, search and chat assistants, and the web and mobile apps on top. I'm AI/ML Lead at E&amp;M Technology House in Kampala, leading a 30-person innovation hub, and I built the backend, web app and offline till of StokMini, a retail app now on Google Play. Open to remote backend, full-stack and AI engineering roles.</p>
+        <h1>Yafet Tedros Weldeab<br>Backend and AI engineer</h1>
+        <p>I build backend services, AI features like document search and chat assistants, and the web and mobile apps on top. I lead AI/ML for a 30-person innovation hub at E&amp;M Technology House in Kampala, and I built StokMini, a retail app now on Google Play.</p>
       </div>
       <div class="cta">
         <a class="btn main" href="#contact">Get in touch</a>
@@ -369,11 +369,11 @@ const draw = () => {
     const yr = st.year ? (vert ? `<text class="yr" x="${lanes[2] + 26}" y="${ay - 14}">${st.year}</text>` : `<text class="yr" x="${ax}" y="${H - 6}" text-anchor="middle">${st.year}</text>`) : '';
     out += `<g class="st" style="animation-delay:${(1.2 + i * .18).toFixed(2)}s" tabindex="0" role="link" aria-label="${esc(st.label)}" data-id="${st.id}">${mark}${lbl}${yr}</g>`;
   });
-  // trains run each line for good, under the stations
+  // each train makes one trip along its line, under the stations
   const trains = LINES.map((l, li) => {
     const [ax, ay] = vert ? [lanes[li], 90] : [0, lanes[li]], [bx, by] = vert ? [lanes[li], H - 10] : [W - 10, lanes[li]];
     const dur = [11, 14, 12][li];
-    return [0, 1].map((k) => `<rect class="train" x="${vert ? -5 : -15}" y="${vert ? -15 : -5}" width="${vert ? 10 : 30}" height="${vert ? 30 : 10}" rx="5" fill="#00352d" stroke="${l.hero}" stroke-width="2" opacity="0"><set attributeName="opacity" to="1" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s"/><animateMotion dur="${dur}s" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s" repeatCount="indefinite" path="M${ax},${ay} L${bx},${by}"/></rect>`).join('');
+    return [0, 1].map((k) => `<rect class="train" x="${vert ? -5 : -15}" y="${vert ? -15 : -5}" width="${vert ? 10 : 30}" height="${vert ? 30 : 10}" rx="5" fill="#00352d" stroke="${l.hero}" stroke-width="2" opacity="0"><set attributeName="opacity" to="1" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s"/><set attributeName="opacity" to="0" begin="${(2.6 + li * .9 + k * dur / 2 + dur).toFixed(2)}s"/><animateMotion dur="${dur}s" begin="${(2.6 + li * .9 + k * dur / 2).toFixed(2)}s" repeatCount="1" path="M${ax},${ay} L${bx},${by}"/></rect>`).join('');
   }).join('');
   const firstStop = out.indexOf('<g class="st"');
   out = out.slice(0, firstStop) + trains + out.slice(firstStop);
