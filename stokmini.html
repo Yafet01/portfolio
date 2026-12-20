@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StokMini: building a till that works offline · Yafet Tedros Weldeab</title>
+<meta name="description" content="How I built StokMini, a point-of-sale app for small shops: an offline-first till, safe multi-tenant data, and the road to Google Play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201c,#e8f0ed);--soft:light-dark(#4d5f5a,#a5b8b2);--rule:light-dark(#d7e2de,#24362f);--card:light-dark(#f3f7f5,#12211d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+header{background:#00463c;color:#fff}
+header div,main{max-width:760px;margin:0 auto;padding:32px 16px}
+header a{font-size:15px;color:#d9ebe5}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px);margin:24px 0 0}
+header p{color:#d9ebe5;margin:16px 0 0}
+h2{font-size:28px;margin:48px 0 12px}
+li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:20px 0}
+th,td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.used{font-weight:600}
+.note{font-size:15px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-weight:500}
+</style>
+</head>
+<body>
+<header><div>
+  <a href="./#stokmini">← Back to portfolio</a>
+  <h1>StokMini: a till that keeps working when the network doesn't</h1>
+  <p>A point-of-sale and inventory app for small shops. This is how I made it work offline, kept each shop's data apart, and got it onto Google Play.</p>
+</div></header>
+<main>
+<h2>The problem</h2>
+<p>A small shop can't stop selling because the internet dropped, and most of its staff use low-end Android phones. So the till has to open, sell and record stock with no connection, then catch up later without losing or duplicating anything.</p>
+
+<h2>Making the till work offline</h2>
+<ul>
+  <li><b>PIN unlock.</b> Staff unlock the app on the device with a PIN, so a signed-in shop stays usable without a network round trip.</li>
+  <li><b>A local read cache.</b> Products and prices are stored on the device, so the till can look things up offline.</li>
+  <li><b>A queue of offline edits.</b> Sales and stock changes made offline wait in a queue and are sent when the connection returns.</li>
+  <li><b>A licence check on the device.</b> The licence is checked locally, with a ceiling: a device offline longer than three days stops being able to write. That is deliberate, and the plan is to tell shops about it up front instead of letting them discover it.</li>
+  <li><b>A test for the hard case.</b> A Playwright test starts the app with no network, because that is the case users hit first.</li>
+</ul>
+
+<h2>Keeping each shop's data apart</h2>
+<p>Many shops share one system, so a mistake must never show one shop another's records. Supabase signs in users and issues the tokens, the Spring Boot API verifies them, and PostgreSQL row-level security enforces the same rule again in the database. The API connects as a normal database role that cannot bypass those rules, and a test pins that role's privileges so a future change fails the build instead of quietly opening a hole.</p>
+<p>Two tills selling the last item at the same moment caused stock and sale database functions to clash. I serialised those functions, and blocked direct calls to functions that skip row-level security.</p>
+
+<h2>Getting it onto Google Play</h2>
+<p>The web app is packaged for Android with Capacitor, with barcode scanning through Google's ML Kit.</p>
+<ul>
+  <li><b>A CORS bug only the APK had.</b> Inside the Android app, the page's origin is <code>https://localhost</code>, which the hosted API refused with a 403. Sending requests natively, with no browser origin, fixed it and removed the dependency on the API's origin list.</li>
+  <li><b>Newer Android rules.</b> I moved to Capacitor 8 and Android API 36, and aligned the native libraries to 16 KB memory pages, which newer devices and the store require.</li>
+  <li><b>Releases from CI.</b> CI builds a signed Android App Bundle and sets the version number from the build, and the signing keys are kept out of the repository.</li>
+  <li><b>A smaller app.</b> I shrank the release build with R8.</li>
+  <li><b>What the store requires.</b> A privacy policy, terms of service and account-deletion pages, plus a reviewer account for Google's review.</li>
+</ul>
+
+<h2>Where it stops</h2>
+<p>Offline writes stop after three days without a connection, by design, so the licence can still be enforced.</p>
+
+<div class="links">
+  <a href="https://play.google.com/store/apps/details?id=com.stokmini.app&amp;hl=en">Google Play</a>
+  <a href="https://www.stokmini.com">Website</a>
+  <a href="./#stokmini">Back to portfolio</a>
+</div>
+</main>
+</body>
+</html>

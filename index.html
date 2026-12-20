@@ -41,6 +41,7 @@ nav a:hover,nav a:focus-visible,nav a[aria-current]{color:#fff;text-decoration:u
 .intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .intro p{font-size:17px;color:#d9ebe5;max-width:62ch;margin:16px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.avail{width:100%;text-align:right;font-size:14px;color:#ffffffcc}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid #ffffff59;color:#fff;white-space:nowrap}
 .btn.main{background:var(--lime);color:var(--green);border-color:var(--lime)}
 .btn{transition:background-color .15s ease-out,color .15s ease-out}
@@ -129,6 +130,7 @@ footer p{color:#d9ebe5;max-width:56ch;margin:16px 0 0}
       <div class="cta">
         <a class="btn main" href="#contact">Get in touch</a>
         <a class="btn" href="Yafet_Tedros_Weldeab_Resume.pdf">Download resume</a>
+        <span class="avail">Open to remote backend, full-stack and AI roles</span>
       </div>
     </div>
     <div class="fig" id="map" role="group" aria-label="Route map of my work from 2024 to 2026. The backend, AI and web and mobile lines run through each job and project; select a station to read about it."><svg id="mapsvg"></svg></div>
@@ -244,12 +246,14 @@ const PROJECTS = [
     tech: 'Python, JavaScript, MediaPipe, TensorFlow Lite, OpenCV',
     shot: ['img/gesture.jpg', 'The gesture app, with its camera panel, message box and list of signs'] },
   { id: 'edms', lead: true, name: 'Enterprise Document Management System', kind: 'Multi-tenant document platform · E&M Technology House', lines: ['be', 'ai', 'web'],
-    bullets: ['Top contributor across the backend services, AI features and frontend.',
+    bullets: ['Led AI/ML for a 30-person innovation hub, directing 4 projects with 4-person teams, including this 13-service platform.',
       'Built page-by-page OCR in batches, including TIFF scans, so the text inside documents is searchable. Personal data is masked by rules each tenant manages.',
       'Built maker/checker workflows with delegations, signatures, locked drafts, and time-limited branch access that nobody can approve for themselves.',
       'Added gateway trust and signed service tokens between services, and used ShedLock so scheduled jobs run once across replicas.',
+      'Built an AI chat assistant with voice input that calls tools under each user\'s own permissions, on a self-hosted LLM.',
+      'Load-tested at 1,000,000 documents: after adding database paging, indexes and background-refreshed dashboards, a document opens in 0.11 s and a folder page in under 1 s (p95).',
       'Redesigned 80+ screens into one design system and set resource limits so the whole stack runs on a 16 GB machine.'],
-    how: 'Spring Boot services for auth, users, documents, workflow, configuration, audit and analytics sit behind an API gateway. They exchange Kafka events, and each owns a PostgreSQL schema versioned with Flyway. Python OCR and AI-extraction services turn scans into text: PaddleOCR and docTR read them, Elasticsearch indexes them, and Presidio with spaCy masks personal data. Files are stored in MinIO. The AI assistant runs actions only after the user confirms them, and falls back to extractive summaries when the LLM is off. Angular frontend, Docker, Helm and a Jenkins pipeline.',
+    how: 'Spring Boot services for auth, users, documents, workflow, configuration, audit and analytics sit behind an API gateway. They exchange Kafka events, and each owns a PostgreSQL schema versioned with Flyway. Python OCR and AI-extraction services turn scans into text: PaddleOCR and docTR read them, Elasticsearch indexes them, and Presidio with spaCy masks personal data. Files are stored in MinIO. The AI assistant runs actions only after the user confirms them, and falls back to extractive summaries when the LLM is off. Voice input is transcribed locally with faster-whisper, and the assistant calls tools through the gateway with the caller\'s own token, so it can only see what that user can. The LLM is self-hosted and served through llama.cpp. Angular frontend, Docker, Helm and a Jenkins pipeline.',
     tech: 'Java, Spring Boot, Python, FastAPI, Angular, PostgreSQL, Kafka, Elasticsearch, Docker, CI/CD' },
   { id: 'stokmini', name: 'StokMini', kind: 'POS and inventory app for small shops', lines: ['be', 'web'],
     bullets: ['Core developer of a product piloting with real shops, across the backend, web app and Android build.',
@@ -259,18 +263,18 @@ const PROJECTS = [
       'Built the credit book, expenses and profit report, voided sales, the shop activity log and the operator console.'],
     how: 'A Spring Boot modular monolith (identity, inventory, sales, credit, expenses, procurement, reporting, subscriptions, sync) on Supabase. Supabase issues JWTs, Spring verifies them, and row-level security backs that up, across 50 SQL migrations. The web app is React and TypeScript with Vite. It installs as a PWA and is packaged for Android with Capacitor: ML Kit barcode scanning, native HTTP to avoid CORS, and 16 KB-aligned native libraries. Playwright tests the offline start.',
     tech: 'Spring Boot, React, TypeScript, PostgreSQL, Supabase, Android',
-    links: [['Google Play', 'https://play.google.com/store/apps/details?id=com.stokmini.app&hl=en'], ['Website', 'https://www.stokmini.com']], shot: ['img/stokmini.jpg', 'The StokMini sign-in page'] },
+    links: [['Case study', 'stokmini.html'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.stokmini.app&hl=en'], ['Website', 'https://www.stokmini.com']], shot: ['img/stokmini.jpg', 'The StokMini sign-in page'] },
   { id: 'sacco', name: 'SaccoOS and ChuSystem', kind: 'Multi-tenant SaaS for cooperatives and churches', lines: ['be'],
     bullets: ['Lead developer of SaccoOS, built test first.',
       'Enforced tenant isolation in the database and proved it with tests that fail the build.',
       'Wrote the product and architecture documents for ChuSystem, a church management system.'],
     how: 'Spring Boot as an OAuth2 resource server on Supabase Postgres and Auth, with a React frontend. Every table has a tenant ID under forced row-level security. Foreign keys include the tenant ID too, because Postgres skips row-level security in foreign-key checks. A token hook adds the tenant, role and member ID to each token and strips them if a client sent them. Permissions are checked on every request, the direct database API is closed, and changes go to an append-only audit log.',
     tech: 'Spring Boot, React, PostgreSQL, Supabase' },
-  { id: 'echo', name: 'ECHO', kind: 'AI banking chatbot for a Tier 1 commercial bank in Uganda', lines: ['ai'],
+  { id: 'echo', name: 'ECHO', kind: 'LLM-powered banking chatbot on WhatsApp and SMS for a Tier 1 commercial bank in Uganda', lines: ['ai'],
     bullets: ['Wrote the first AI service: intent, sentiment and tone, knowledge base search (RAG) and banking tool calls.',
       'Put sensitive tools behind one-time-code verification and audit logged every tool call.',
       'Later split the pipeline into middleware, and added knowledge base upload, model settings admins change at runtime, and model benchmarks.'],
-    how: 'A Python pipeline classifies each message, then either retrieves an answer from the knowledge base or calls a banking tool, asking for a one-time code first when the request is sensitive. A Node.js orchestrator manages chat sessions. It runs on self-hosted LLMs through Ollama, with Redis.',
+    how: 'Customers reach it on WhatsApp and SMS. A Python pipeline classifies each message, then either retrieves an answer from the knowledge base or calls a banking tool, asking for a one-time code first when the request is sensitive. A Node.js orchestrator manages chat sessions. It runs on self-hosted LLMs through Ollama, with Redis, and the knowledge base is searched with pgvector.',
     tech: 'Python, LLMs, RAG, NLP, Node.js, Redis' },
   { id: 'african-house', name: 'The African House', kind: 'Multi-vendor marketplace (client project)', lines: ['be', 'web'],
     bullets: ['Moved a live WordPress, WooCommerce and Dokan marketplace onto my own Node.js server and PostgreSQL, keeping the brand.',
