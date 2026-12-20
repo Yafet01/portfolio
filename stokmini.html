@@ -33,12 +33,12 @@ tr.used{font-weight:600}
 <body>
 <header><div>
   <a href="./#stokmini">← Back to portfolio</a>
-  <h1>StokMini: a till that keeps working when the network doesn't</h1>
-  <p>A point-of-sale and inventory app for small shops. This is how I made it work offline, kept each shop's data apart, and got it onto Google Play.</p>
+  <h1>StokMini: a till that works without the network</h1>
+  <p>A point-of-sale and inventory app for small shops. This is how I made it work offline, kept each shop’s data apart, and got it onto Google Play.</p>
 </div></header>
 <main>
 <h2>The problem</h2>
-<p>A small shop can't stop selling because the internet dropped, and most of its staff use low-end Android phones. So the till has to open, sell and record stock with no connection, then catch up later without losing or duplicating anything.</p>
+<p>A small shop can’t stop selling because the internet dropped, and most of its staff use low-end Android phones. So the till has to open, sell and record stock with no connection, then catch up later without losing or duplicating anything.</p>
 
 <h2>Making the till work offline</h2>
 <ul>
@@ -49,18 +49,18 @@ tr.used{font-weight:600}
   <li><b>A test for the hard case.</b> A Playwright test starts the app with no network, because that is the case users hit first.</li>
 </ul>
 
-<h2>Keeping each shop's data apart</h2>
-<p>Many shops share one system, so a mistake must never show one shop another's records. Supabase signs in users and issues the tokens, the Spring Boot API verifies them, and PostgreSQL row-level security enforces the same rule again in the database. The API connects as a normal database role that cannot bypass those rules, and a test pins that role's privileges so a future change fails the build instead of quietly opening a hole.</p>
+<h2>Keeping each shop’s data apart</h2>
+<p>Many shops share one system, so a mistake must never show one shop another’s records. Supabase signs in users and issues the tokens, the Spring Boot API verifies them, and PostgreSQL row-level security enforces the same rule again in the database. The API connects as a normal database role that cannot bypass those rules, and a test pins that role’s privileges so a future change fails the build instead of quietly opening a hole.</p>
 <p>Two tills selling the last item at the same moment caused stock and sale database functions to clash. I serialised those functions, and blocked direct calls to functions that skip row-level security.</p>
 
 <h2>Getting it onto Google Play</h2>
-<p>The web app is packaged for Android with Capacitor, with barcode scanning through Google's ML Kit.</p>
+<p>The web app is packaged for Android with Capacitor, with barcode scanning through Google’s ML Kit.</p>
 <ul>
-  <li><b>A CORS bug only the APK had.</b> Inside the Android app, the page's origin is <code>https://localhost</code>, which the hosted API refused with a 403. Sending requests natively, with no browser origin, fixed it and removed the dependency on the API's origin list.</li>
+  <li><b>A CORS bug only the APK had.</b> Inside the Android app, the page’s origin is <code>https://localhost</code>, which the hosted API refused with a 403. Sending requests natively, with no browser origin, fixed it and removed the dependency on the API’s origin list.</li>
   <li><b>Newer Android rules.</b> I moved to Capacitor 8 and Android API 36, and aligned the native libraries to 16 KB memory pages, which newer devices and the store require.</li>
   <li><b>Releases from CI.</b> CI builds a signed Android App Bundle and sets the version number from the build, and the signing keys are kept out of the repository.</li>
   <li><b>A smaller app.</b> I shrank the release build with R8.</li>
-  <li><b>What the store requires.</b> A privacy policy, terms of service and account-deletion pages, plus a reviewer account for Google's review.</li>
+  <li><b>What the store requires.</b> A privacy policy, terms of service and account-deletion pages, plus a reviewer account for Google’s review.</li>
 </ul>
 
 <h2>Where it stops</h2>
